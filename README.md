@@ -1,6 +1,16 @@
-# The Nightmare Before Christmas - Mobile Web Adaptation
+# The Nightmare Before Christmas (2005 J2ME Game): Web & Mobile Browser Port
 
-Reverse-engineered and adapted for modern vertical mobile screens with touch controls and bulletproof audio preservation.
+> **A fan-made web port of *The Nightmare Before Christmas*, the 2005 Java ME (J2ME) mobile game by Living Mobile / Disney, playable in a modern phone or desktop browser and as a Telegram Mini App.** The original MIDP 1.0 bytecode was decompiled and transpiled into a pure JavaScript engine (Canvas 2D + Web Audio), with touch controls for portrait phones and fixed game audio.
+
+**[▶ Play in your browser](https://javohirx.github.io/TNBC/)** · [Run locally](#4-how-to-run-locally) · [FAQ](#faq)
+
+- **No emulator, no WebAssembly:** all 21 game classes transpiled to ES6 modules under `engine/`
+- **Native 240 × 320 screen** scaled to the phone's width at a strict 3:4 ratio, with pixel-sharp rendering
+- **Touch controller:** 8-way d-pad, Fire (whip) and Action buttons, Nokia soft keys and a numeric keypad drawer
+- **Audio fixed:** separate music and sound-effect channels, so effects no longer silence the music
+- **Installable** as a PWA ("Add to Home Screen") and served to Telegram through a small bot (`bot.py`)
+
+This is an unofficial preservation project. It is not affiliated with or endorsed by Disney or Living Mobile. See [License](#license).
 
 ---
 
@@ -53,10 +63,10 @@ In earlier web ports and emulators, audio frequently got damaged (distorted, scr
 
 1. **The Single-Channel SFX/BGM Collision Bug**:
    - In Living Mobile's original bytecode (`j.java`), whenever a sound effect (Track 0, 1, or 2) played, it called `j.a()` which stopped and disposed of the active BGM player. In standard FreeJ2ME-web, only one shared `midiPlayer` existed, so the SFX completely erased the BGM sequence. Once the 1-second SFX finished, the game became permanently silent!
-   - **Solution**: Implemented a **Dual-Channel Audio Manager** in [`libmidi.js`](file:///D:/source/nightmare-b4-xmas/player/libmidi/libmidi.js) and [`libmidibridge.js`](file:///D:/source/nightmare-b4-xmas/player/libjs/libmidibridge.js). BGM and SFX are handled by separate independent channels. Playing an SFX never stops BGM, stopping an SFX never silences BGM, and BGM loops smoothly without interruption.
+   - **Solution**: Implemented a **Dual-Channel Audio Manager** in [`libmidi.js`](player/libmidi/libmidi.js) and [`libmidibridge.js`](player/libjs/libmidibridge.js). BGM and SFX are handled by separate independent channels. Playing an SFX never stops BGM, stopping an SFX never silences BGM, and BGM loops smoothly without interruption.
 2. **AudioWorklet `missedFrames` Buffer Overrun**:
    - In mobile browsers, when tabs lag, audio context resumes, or orientation changes, the `AudioWorklet`'s `currentFrame` jumps ahead by tens of thousands of frames. Passing raw large `missedFrames` into FluidSynth's internal sequencer caused memory corruption, audio distortion, and synth death.
-   - **Solution**: Clamped `missedFrames` in [`worklet.js`](file:///D:/source/nightmare-b4-xmas/player/libmidi/worklet.js) to safe ranges (`<= 256`) and ensured WebAssembly memory buffer re-attachment on memory growth.
+   - **Solution**: Clamped `missedFrames` in [`worklet.js`](player/libmidi/worklet.js) to safe ranges (`<= 256`) and ensured WebAssembly memory buffer re-attachment on memory growth.
 3. **Mobile Autoplay Policy Suspension**:
    - Mobile browsers start `AudioContext` in `'suspended'` state.
    - **Solution**: Multi-event unlocking on first user interaction (`touchstart`, `pointerdown`, `keydown`) plus visibility state resume listeners.
@@ -113,3 +123,39 @@ The entire J2ME bytecode was successfully decompiled and transpiled into a **100
   - Complete 8-way D-Pad with dedicated diagonal corner buttons and Center OK.
   - Classic top-left (LSK) and top-right (RSK) Nokia soft keys.
   - Prominent Fire/Whip button and dedicated ✱, 0, # action keys.
+
+---
+
+## FAQ
+
+### Can I play The Nightmare Before Christmas mobile game online?
+
+Yes, this port runs it in the browser: open [javohirx.github.io/TNBC](https://javohirx.github.io/TNBC/) on a phone or computer. On a phone, use the on-screen controller; on a desktop, the keyboard works (arrows or 2/4/6/8 to move, Enter or 5 for the whip, `*` for the secondary action, F1/F2 for the soft keys).
+
+### What is this game?
+
+*The Nightmare Before Christmas* was a 2005 Java ME phone game by Living Mobile, published by Disney, made for MIDP 1.0 / CLDC 1.0 phones with a 240 × 320 screen. You play Jack Skellington. Java ME games no longer run on modern phones, which is why this port exists.
+
+### How was a J2ME game ported to JavaScript?
+
+The game's 21 classes were decompiled from the original bytecode and transpiled into ES6 modules. The parts of the Java ME platform the game uses, such as `javax.microedition.lcdui.Graphics` and MIDI playback, are re-implemented in JavaScript (`engine/lcd/Graphics.js`, `engine/audio/AudioManager.js`), so the game logic runs unchanged in the browser.
+
+### Why was the sound broken in other emulators, and how is it fixed here?
+
+The original game stops the music player whenever it plays a sound effect. In emulators with a single MIDI player, the music never comes back. This port gives music and effects separate channels and unlocks audio on the first tap. Details in [Audio Preservation](#3-audio-preservation-solving-the-damaged--silent-audio).
+
+### Can I install it like an app?
+
+Yes. Open the game in Safari (iOS) or Chrome (Android) and choose **Add to Home Screen**. It then runs full screen, like a native app.
+
+---
+
+## License
+
+The original code in this repository (the JavaScript engine runtime, player, controller, audio fixes, bot and tools) is released under the [MIT License](LICENSE) © 2026 JavohirX.
+
+*The Nightmare Before Christmas*, its characters, artwork, music and the original game belong to Disney and their respective rights holders and are **not** covered by the MIT License. This is a non-commercial fan preservation project and is not affiliated with or endorsed by Disney or Living Mobile.
+
+## Author
+
+Made by [JavohirX](https://github.com/JavohirX).

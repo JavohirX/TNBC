@@ -1,0 +1,17 @@
+# The Nightmare Before Christmas: J2ME web port (TNBC)
+
+> Unofficial fan web port of The Nightmare Before Christmas, the 2005 Java ME (J2ME, MIDP 1.0) mobile game by Living Mobile / Disney. The original bytecode was decompiled and its 21 classes transpiled into a pure JavaScript engine (Canvas 2D, Web Audio), playable in phone and desktop browsers, as a PWA and as a Telegram Mini App. Adds a portrait touch controller (8-way d-pad, Fire/whip, Action, soft keys, numeric keypad) and fixes the original's music/sound-effect channel collision. Original code MIT licensed by JavohirX; the game itself belongs to Disney and is not covered.
+
+Play: https://javohirx.github.io/TNBC/
+
+## Docs
+
+- [README](https://github.com/JavohirX/TNBC/blob/main/README.md): reverse-engineering notes, controls, audio fixes, engine, running locally, FAQ
+
+## Source
+
+- [engine/main.js](https://github.com/JavohirX/TNBC/blob/main/engine/main.js): native engine entry point
+- [engine/lcd/Graphics.js](https://github.com/JavohirX/TNBC/blob/main/engine/lcd/Graphics.js): J2ME LCDUI Graphics in Canvas 2D
+- [engine/audio/AudioManager.js](https://github.com/JavohirX/TNBC/blob/main/engine/audio/AudioManager.js): Web Audio MIDI synthesizer
+- [player/index.html](https://github.com/JavohirX/TNBC/blob/main/player/index.html): mobile player and touch controller
+- [bot.py](https://github.com/JavohirX/TNBC/blob/main/bot.py): Telegram bot that opens the game as a Mini App

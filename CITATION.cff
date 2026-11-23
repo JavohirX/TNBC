@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "The Nightmare Before Christmas: J2ME web port"
+abstract: "Unofficial fan port of the 2005 J2ME mobile game The Nightmare Before Christmas to a pure JavaScript engine (Canvas 2D, Web Audio) with touch controls and fixed audio, playable in the browser and as a Telegram Mini App."
+authors:
+  - alias: JavohirX
+    website: "https://github.com/JavohirX"
+repository-code: "https://github.com/JavohirX/TNBC"
+url: "https://javohirx.github.io/TNBC/"
+license: MIT
+keywords:
+  - j2me
+  - java-me
+  - game-port
+  - javascript
+  - html5-game
+  - game-preservation
