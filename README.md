@@ -152,7 +152,7 @@ Yes. Open the game in Safari (iOS) or Chrome (Android) and choose **Add to Home 
 
 ## License
 
-The original code in this repository (the JavaScript engine runtime, player, controller, audio fixes, bot and tools) is released under the [MIT License](LICENSE) © 2026 JavohirX.
+The original code in this repository (the JavaScript engine runtime, player, controller, audio fixes, bot and tools) is released under the [MIT License](LICENSE) © 2026 JavohirX. See [NOTICE](NOTICE) for what it does not cover.
 
 *The Nightmare Before Christmas*, its characters, artwork, music and the original game belong to Disney and their respective rights holders and are **not** covered by the MIT License. This is a non-commercial fan preservation project and is not affiliated with or endorsed by Disney or Living Mobile.
 
